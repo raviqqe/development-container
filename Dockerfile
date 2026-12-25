@@ -12,7 +12,7 @@ RUN git clone https://github.com/raviqqe/dotfiles ~/.dotfiles
 RUN cp ~/.dotfiles/profile ~/.profile
 RUN . ~/.profile && ~/.dotfiles/local/bin/update-homebrew
 RUN . ~/.profile && rcup -f
-RUN . ~/.profile && update
+RUN . ~/.profile && update -x ssh
 
 USER root
 
