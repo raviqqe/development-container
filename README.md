@@ -5,7 +5,7 @@
 
 Development container
 
-- [Docker Hub](https://hub.docker.com/repository/docker/raviqqe/development)
+- [GitHub Container Registry](https://github.com/raviqqe/development-container/pkgs/container/development-container)
 
 ## License
 
