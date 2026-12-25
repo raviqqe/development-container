@@ -16,10 +16,8 @@ RUN . ~/.profile && update -x ssh
 
 USER root
 
-RUN ssh-keygen -A
-
 EXPOSE 22
 
 # TODO Somehow the following shell form does not work on Google Cloud Run.
 # ENTRYPOINT foo bar
-ENTRYPOINT ["/usr/bin/sshd", "-D"]
+ENTRYPOINT ["/bin/sh", "-c", "ssh-keygen -A && exec /usr/bin/sshd -D"]
