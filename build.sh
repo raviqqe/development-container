@@ -2,4 +2,4 @@
 
 set -e
 
-docker build -t raviqqe/development .
+docker build -t ghcr.io/raviqqe/development-container .
