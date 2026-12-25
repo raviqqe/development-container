@@ -2,7 +2,7 @@ name: main
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
   schedule:
     - cron: "0 0 * * 0"
@@ -26,6 +26,6 @@ jobs:
           tags: type=raw,value=latest
       - uses: docker/build-push-action@v7.4.0
         with:
-          push: ${{ github.ref == 'refs/heads/master' }}
+          push: ${{ github.ref == 'refs/heads/main' }}
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
