@@ -1,4 +1,4 @@
-FROM archlinux
+FROM archlinux:latest@sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334
 
 RUN pacman -Syu --noconfirm base-devel clang git llvm openssh zsh
 RUN useradd -mG wheel -s /usr/bin/zsh raviqqe
