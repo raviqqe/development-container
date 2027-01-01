@@ -14,4 +14,4 @@ RUN . ~/.profile && ~/.dotfiles/local/bin/update-homebrew
 RUN . ~/.profile && rcup -f
 RUN . ~/.profile && update
 
-ENTRYPOINT /bin/zsh
+ENTRYPOINT ["/usr/bin/zsh", "-l"]
