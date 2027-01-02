@@ -9,14 +9,13 @@ jobs:
   image:
     permissions:
       contents: read
-      id-token: write
       packages: write
-    uses: docker/github-builder/.github/workflows/build.yml@v1.22.0
+    uses: docker/github-builder/.github/workflows/build.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
     with:
       platforms: linux/amd64,linux/arm64
       output: image
       push: ${{ github.ref == 'refs/heads/main' }}
-      set-meta-annotations: true
+      sign: "false"
       set-meta-labels: true
       meta-images: ghcr.io/${{ github.repository }}
       meta-tags: type=raw,value=latest
