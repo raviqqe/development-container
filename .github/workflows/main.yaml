@@ -4,26 +4,30 @@ on:
     branches:
       - main
   pull_request:
+permissions: {}
 jobs:
-  build:
+  docker:
     permissions:
       contents: read
       packages: write
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: docker/login-action@v4.8.0
-        with:
-          registry: ghcr.io
+    uses: docker/github-builder/.github/workflows/build.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
+    with:
+      platforms: linux/amd64,linux/arm64
+      output: image
+      push: ${{ github.ref == 'refs/heads/main' }}
+      sign: "false"
+      set-meta-labels: true
+      meta-images: ghcr.io/${{ github.repository }}
+      meta-tags: type=raw,value=latest
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - id: metadata
-        uses: docker/metadata-action@v6.2.0
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: type=raw,value=latest
-      - uses: docker/build-push-action@v7.4.0
-        with:
-          push: ${{ github.ref == 'refs/heads/main' }}
-          tags: ${{ steps.metadata.outputs.tags }}
-          labels: ${{ steps.metadata.outputs.labels }}
+  build:
+    needs:
+      - docker
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: for result in ${{ join(needs.*.result, ' ') }}; do [ $result = success ]; done
