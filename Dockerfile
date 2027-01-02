@@ -5,8 +5,7 @@ RUN sed -i 's/# \(en_US.UTF-8\)/\1/' /etc/locale.gen
 RUN locale-gen
 RUN useradd -mG sudo -s /usr/bin/zsh raviqqe
 RUN passwd -d raviqqe
-RUN echo '%sudo ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/nopasswd
-RUN chmod 440 /etc/sudoers.d/nopasswd
+RUN echo '%sudo ALL=(ALL:ALL) NOPASSWD: ALL' >> /etc/sudoers
 RUN echo PermitEmptyPasswords yes >> /etc/ssh/sshd_config
 
 USER raviqqe
